@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Antrian Live</title>
+<meta name="claude:search" content="Antrian pemain untuk live streaming game. Tambah, naikkan, hapus, dan panggil pemain; kartu antrian bergaya overlay gelap dengan label kuning.">
+<style>
+body{margin:0;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));font:15px system-ui,sans-serif;background:#10182b;color:#fff}
+.wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+#card{width:340px;max-width:100%;box-sizing:border-box;background:#0d0d0f;border:2px solid #fff;padding:14px;position:relative;margin-top:14px}
+.tag{position:absolute;top:-14px;left:-6px;background:#ffe733;color:#000;font-weight:900;font-style:italic;padding:3px 10px;transform:rotate(-2deg)}
+h3{color:#ffe733;font-size:12px;margin:12px 0 6px}
+.now{background:#242428;padding:9px;font-weight:700}.now:before{content:"▶";background:#e5392b;padding:2px 6px;margin-right:8px;font-size:11px}
+.row{display:flex;gap:10px;margin:8px 0}.row>b{font-size:18px}.row small{display:block;color:#ccc}.row em{color:#ffe733;font-style:normal;font-weight:700;margin-right:8px}
+#panel{flex:1;min-width:260px;max-width:420px}
+input,select,button{font:inherit;box-sizing:border-box;padding:10px;border:0;border-radius:4px;margin:0 0 8px}
+input,select{width:100%}button{background:#ffe733;font-weight:700;cursor:pointer}
+li{margin:4px 0}li button{padding:3px 8px;margin:0 0 0 6px}
+body.overlay{background:transparent;padding:4px}.overlay #panel{display:none}
+</style></head><body>
+<div class="wrap">
+<div id="card"><div class="tag">ANTRIAN</div>
+<div id="count"></div><h3>SEDANG MAIN</h3><div class="now" id="now"></div>
+<h3>BERIKUTNYA</h3><div id="next"></div></div>
+<div id="panel">
+<div id="f"><input id="nama" placeholder="Nama pemain" required><input id="gid" placeholder="ID Game" inputmode="numeric">
+<select id="paket"><option>OPTES AB</option><option>OPTES GUILD BRUTAL</option><option>BY 1 HV</option><option>NO ANTRI HV</option><option>NO ANTRI OPTES</option></select>
+<button id="add">Tambah ke antrian</button></div>
+<button id="adv">Selesai, panggil berikutnya</button>
+<ol id="list"></ol></div></div>
+<script>
+const K='antrianLive',$=i=>document.getElementById(i);
+if(location.hash==='#overlay')document.body.className='overlay';
+let s={now:null,q:[]},last;
+const web=location.protocol.startsWith('http')&&location.search.includes('key='),api='/api'+location.search;
+async function load(){try{if(web){const r=await fetch(api);if(!r.ok)return;s=await r.json();draw()}else{const r=localStorage.getItem(K);if(r!==last){last=r;if(r)s=JSON.parse(r);draw()}}}catch(e){}}
+async function save(){draw();try{if(web){await fetch(api,{method:'POST',body:JSON.stringify(s)});await load()}else{last=JSON.stringify(s);localStorage.setItem(K,last)}}catch(e){}}
+function el(t,x,c){const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
+function draw(){
+$('count').textContent=s.q.length+' menunggu';
+$('now').textContent=s.now?s.now.n+' '+s.now.id:'Belum ada';
+$('next').replaceChildren();$('list').replaceChildren();
+s.q.forEach((p,i)=>{
+ if(i<5){const r=el('div','','row'),d=el('div'),m=el('small');d.append(el('strong',p.n));m.append(el('em',p.p),'ID Game: '+(p.id||'-'));d.append(m);r.append(el('b',i+1),d);$('next').append(r)}
+ const li=el('li',p.n+' ('+p.p+')'),up=el('button','Naik'),del=el('button','Hapus');
+ up.onclick=()=>{if(i){[s.q[i-1],s.q[i]]=[s.q[i],s.q[i-1]];save()}};
+ del.onclick=()=>{s.q.splice(i,1);save()};li.append(up,del);$('list').append(li)})}
+$('add').onclick=()=>{if(!$('nama').value.trim())return $('nama').focus();const p={n:$('nama').value.trim(),id:$('gid').value.trim(),p:$('paket').value};
+ if(p.p.startsWith('NO ANTRI'))s.q.unshift(p);else s.q.push(p);
+ $('nama').value=$('gid').value='';save()};
+$('adv').onclick=()=>{s.now=s.q.shift()||null;save()};
+draw();load();addEventListener('storage',load);setInterval(load,1000);
+</script></body></html>
