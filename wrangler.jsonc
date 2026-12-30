@@ -1,0 +1,8 @@
+{
+  "name": "antrian-freefirev2",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "keep_vars": true,
+  "durable_objects": { "bindings": [{ "name": "ANTRIAN", "class_name": "Antrian" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Antrian"] }]
+}
