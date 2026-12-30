@@ -26,7 +26,7 @@ export class Antrian{
       console.log('Donasi masuk:',JSON.stringify(d));
       const jumlah=Number(d.amount_raw||d.amount||d.price||0),id=String(d.id||'');
       const p=PAKET.find(x=>jumlah>=x[0]);
-      if(!p||(id&&s.seen.includes(id)&&!String(d.message).includes('test notifikasi')))return json({});
+      if(!p||(id&&s.seen.includes(id)&&!String(d.message).includes('test notifikasi')))return json({hasil:!p?'ditolak: nominal '+jumlah+' di bawah minimum':'ditolak: donasi ini sudah pernah masuk'});
       const item={n:String(d.donator_name||d.supporter||d.supporter_name||d.name||'Anonim').slice(0,30),
         id:(String(d.message||d.supporter_message||'').match(/\d{8,12}/)||[''])[0],p:p[1]};
       let i=item.p.startsWith('NO ANTRI')?s.q.findIndex(x=>!x.p.startsWith('NO ANTRI')):-1;
@@ -38,6 +38,6 @@ export class Antrian{
     }
     s.rev++;
     await this.ctx.storage.put('s',s);
-    return json({});
+    return json(u.pathname.startsWith('/hook/')?{hasil:'masuk antrian',jumlah_antrian:s.q.length}:{});
   }
 }
