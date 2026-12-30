@@ -47,5 +47,5 @@ $('add').onclick=()=>{if(!$('nama').value.trim())return $('nama').focus();const 
  if(p.p.startsWith('NO ANTRI'))s.q.unshift(p);else s.q.push(p);
  $('nama').value=$('gid').value='';save()};
 $('adv').onclick=()=>{s.now=s.q.shift()||null;save()};
-draw();load();addEventListener('storage',load);setInterval(load,1000);
+draw();load();addEventListener('storage',load);setInterval(load,5000);
 </script></body></html>
