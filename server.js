@@ -1,6 +1,6 @@
 const http=require('http'),fs=require('fs'),path=require('path');
 // Ubah harga dan paket di sini (urut dari termahal)
-const PAKET=[[30000,'NO ANTRI OPTES'],[25000,'NO ANTRI HV'],[15000,'OPTES GUILD BRUTAL'],[10000,'BY 1 HV']];
+const PAKET=[[1000,'NO ANTRI'],[FREE,'11 OPTES'],[,' '],[,'']];
 const f=n=>path.join(__dirname,n);
 const KEY=process.env.KEY;
 if(!KEY||KEY.length<12){console.error('Isi variabel KEY minimal 12 karakter');process.exit(1)}
