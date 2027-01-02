@@ -1,6 +1,6 @@
 import HTML from './antrian.html';
 // Ubah harga dan paket di sini (urut dari termahal)
-const PAKET=[[1000,'NO ANTRI OPTES'],[FREE,'OPTES BIASA '],[15000,'OPTES GUILD BRUTAL'],[10000,'BY 1 HV']];
+const PAKET=[[1000,'NO ANTRI OPTES'],[0,'OPTES BIASA '],[15000,'OPTES GUILD BRUTAL'],[10000,'BY 1 HV']];
 const json=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 
 export default{
